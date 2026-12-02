@@ -83,3 +83,6 @@
   menu.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) close(); });
 })();
+
+/* Tap to pause the About timeline on phones */
+document.querySelectorAll('.tl-viewport').forEach(function(v){v.addEventListener('click',function(){v.classList.toggle('paused')})});
