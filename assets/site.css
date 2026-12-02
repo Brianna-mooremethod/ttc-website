@@ -112,3 +112,4 @@ header>div>a>img{width:44px!important;height:44px!important}
 /* sticky phone donate */
 .sticky-donate{display:none}
 @media (max-width: 820px){.sticky-donate{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:80;justify-content:center;align-items:center;min-height:52px;background:#C9A851;color:#173D1E!important;font:700 17px Inter,system-ui,sans-serif;text-decoration:none;border-radius:2px;box-shadow:0 10px 30px rgba(16,48,26,.35)}footer{padding-bottom:96px!important}body.intro-on .sticky-donate,body.menu-open .sticky-donate{display:none}}
+@media (max-width: 520px){#testimonials video{max-height:70vh;width:auto!important;max-width:100%;margin:0 auto}}
