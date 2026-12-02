@@ -70,3 +70,16 @@
     });
   });
 })();
+
+// ---------- Phone menu ----------
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  if (!btn || !menu) return;
+  function open() { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.body.classList.add('menu-open'); menu.querySelector('.mm-close').focus(); }
+  function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-open'); }
+  btn.addEventListener('click', open);
+  menu.querySelector('.mm-close').addEventListener('click', close);
+  menu.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) close(); });
+})();

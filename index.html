@@ -31,7 +31,7 @@
 <img src="assets/img/logo.png" alt="" style="width: 58px; height: 58px; border-radius: 50%">
 <span style="font-family: 'Libre Caslon Display', Georgia, serif; font-size: 22px; color: #FFFFFF; line-height: 1.15">Tenacious, Talented &amp; Capable Inc.<br><span style="font-family: Inter, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; color: #C9A851">FOUNDED 1991</span></span>
 </a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-size: 15px; font-weight: 500">
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-size: 15px; font-weight: 500">
 <a href="#about" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">About</a>
 <a href="#president" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Leadership</a>
 <a href="#events" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Events</a>
@@ -39,8 +39,23 @@
 <a href="#contact" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Contact</a>
 <a href="#donate" style="background: #C9A851; color: #173D1E; text-decoration: none; font-weight: 700; padding: 12px 24px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 2px">Donate</a>
 </nav>
+<button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
 </div>
 </header>
+<div id="mobile-menu" class="mobile-menu" hidden>
+<div class="mm-top"><img src="assets/img/logo.png" alt="" width="52" height="52"><button type="button" class="mm-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<nav aria-label="Mobile">
+<a href="#top">Home</a>
+<a href="#about">About</a>
+<a href="#president">Leadership</a>
+<a href="#events">Events</a>
+<a href="#give">Ways to Give</a>
+<a href="#contact">Contact</a>
+<a href="https://www.ttc1991.com/">Members</a>
+<a href="#donate" class="mm-donate">Donate</a>
+</nav>
+<div class="mm-social"><a href="https://www.facebook.com/Tenacioustalentedcapable">Facebook</a><a href="https://www.instagram.com/menofttc">Instagram</a></div>
+</div>
 
 <section id="top" style="background: #173D1E; color: #FFFFFF; padding: 84px 20px 132px; border-bottom: 1px solid #C9A851">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
