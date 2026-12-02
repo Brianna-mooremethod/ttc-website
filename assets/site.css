@@ -169,3 +169,11 @@ header>div>a>img{width:44px!important;height:44px!important}
 .lt-left{flex:1 1 100%;max-width:900px;text-align:center}
 .lt-bar{text-align:left}
 .lt-bar{margin-bottom:24px}
+/* timeline pillars ribbon: moves left to right */
+.lt-pillars{margin-top:56px;overflow:hidden;border-top:1px solid rgba(201,168,81,.35);border-bottom:1px solid rgba(201,168,81,.35);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lt-pillars-track{display:flex;width:max-content;animation:ltPillars 26s linear infinite}
+.lt-pillars-track>div{display:flex;align-items:center;flex:none}
+.lt-pillars span{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(20px,2.4vw,30px);color:#FFFFFF;white-space:nowrap;padding:0 26px}
+.lt-pillars i{font-style:normal;color:#C9A851;font-size:14px}
+@keyframes ltPillars{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.lt-pillars-track{animation:none}}
