@@ -40,3 +40,39 @@ input,textarea{font:inherit}
 #intro-root>*{pointer-events:auto;height:100vh!important;max-height:none}
 body.intro-on{overflow:hidden}
 .pick[aria-pressed="true"]{background:#173D1E!important;color:#FFFFFF!important;border-color:#173D1E!important}
+
+/* ---------- 3D emblem with orbiting pillars ---------- */
+.orb-stage{--R:clamp(100px,26vw,330px);--coin:clamp(140px,24vw,290px);position:relative;height:calc(var(--R)*1.05 + var(--coin)*.9);min-height:420px;perspective:1400px;perspective-origin:50% 35%;display:flex;align-items:center;justify-content:center;margin:8px 0 48px;overflow:hidden}
+.orb-world{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-12deg)}
+.coin{position:absolute;left:calc(var(--coin)/-2);top:calc(var(--coin)/-2);width:var(--coin);height:var(--coin);transform-style:preserve-3d;animation:coinSpin 14s linear infinite}
+.coin .layer{position:absolute;inset:0;border-radius:50%;background:#8a6d22;box-shadow:inset 0 0 0 2px #b8943a}
+.coin .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;backface-visibility:hidden}
+.coin .face img{width:100%;height:100%;display:block;border-radius:50%}
+.coin .face::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.38) 48%,transparent 60%);background-size:250% 100%;animation:coinShine 7s ease-in-out infinite;mix-blend-mode:screen}
+.coin .front{transform:translateZ(11px)}
+.coin .back{transform:rotateY(180deg) translateZ(11px)}
+.orb-shadow{position:absolute;left:calc(var(--coin)/-2);top:calc(var(--coin)*.62);width:var(--coin);height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,48,26,.45),transparent);transform:rotateX(90deg) translateZ(-4px);filter:blur(2px)}
+.orb-ring{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);border-radius:50%;border:1.5px solid rgba(201,168,81,.55);transform:rotateX(90deg)}
+.orb-spin{position:absolute;transform-style:preserve-3d;animation:orbitSpin 24s linear infinite}
+.orb-item{position:absolute;transform-style:preserve-3d}
+.orb-item .tag{transform-style:preserve-3d;animation:orbitCounter 24s linear infinite}
+.orb-item .card{transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;background:#173D1E;color:#fff;border:1px solid #C9A851;padding:10px 16px 10px 10px;border-radius:999px;box-shadow:0 12px 30px rgba(16,48,26,.35);font:600 clamp(13px,1.4vw,16px) Inter,system-ui,sans-serif}
+.orb-item .card i{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#C9A851;display:flex;align-items:center;justify-content:center}
+.orb-item .card i svg{width:18px;height:18px}
+@keyframes coinSpin{to{transform:rotateY(360deg)}}
+@keyframes coinShine{0%,100%{background-position:150% 0}50%{background-position:-50% 0}}
+@keyframes orbitSpin{to{transform:rotateY(360deg)}}
+@keyframes orbitCounter{to{transform:rotateY(-360deg)}}
+@media (prefers-reduced-motion: reduce){.coin,.orb-spin,.orb-item .tag,.coin .face::after{animation:none}}
+.orb-static{display:none}
+.orb-world{transform:rotateX(-16deg)}
+.orb-stage{--R:clamp(100px,28vw,380px);--coin:clamp(140px,24vw,300px)}
+@media (max-width: 700px){
+.orb-spin,.orb-ring{display:none}
+.orb-stage{--coin:170px;height:400px;min-height:0}
+.orb-static{display:block;position:absolute;inset:0}
+.orb-static .card{position:absolute;display:flex;align-items:center;gap:8px;background:#173D1E;color:#fff;border:1px solid #C9A851;padding:8px 12px 8px 8px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 20px rgba(16,48,26,.3)}
+.orb-static .card i{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#C9A851;display:flex;align-items:center;justify-content:center}
+.orb-static .card i svg{width:15px;height:15px}
+.orb-static .c0{top:8px;left:0}.orb-static .c1{top:8px;right:0}.orb-static .c2{bottom:8px;left:0}.orb-static .c3{bottom:8px;right:0}
+}
