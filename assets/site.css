@@ -1,0 +1,41 @@
+
+body{margin:0;background:#F8F5EA}
+a{color:#173D1E}a:hover{color:#7A6420}
+*{box-sizing:border-box}
+input,textarea{font:inherit}
+.pres-photo{order:2}
+@media (max-width: 900px){.pres-photo{order:-1;flex:1 1 100%!important;padding:24px 0 0}.pres-photo img{width:auto!important;max-width:100%;max-height:760px}.pres-text{padding:36px 24px 40px!important}}
+
+
+@keyframes ttcFade{from{opacity:0}to{opacity:1}}
+@keyframes ttcIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes ttcRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ttcDraw{to{stroke-dashoffset:0}}
+@keyframes ttcGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ttcOut{to{opacity:0;visibility:hidden}}
+
+@keyframes mSeg{0%{opacity:0}18%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@keyframes mZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes mWord{0%{opacity:0;transform:translateY(24px)}25%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mPop{0%{opacity:0;transform:scale(.7)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes mGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mOut{to{opacity:0;visibility:hidden}}
+
+@keyframes cFade{from{opacity:0}to{opacity:1}}
+@keyframes cRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes cPop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes cGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cOut{to{opacity:0;visibility:hidden}}
+
+@keyframes wTile{0%{opacity:0;transform:scale(1.15);filter:grayscale(1)}60%{opacity:1;filter:grayscale(1)}100%{opacity:1;transform:scale(1);filter:grayscale(0)}}
+@keyframes wShade{from{opacity:0}to{opacity:.86}}
+@keyframes wFade{from{opacity:0}to{opacity:1}}
+@keyframes wRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes wPop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes wOut{to{opacity:0;visibility:hidden}}
+#intro-root{position:fixed;inset:0;z-index:100;pointer-events:none}
+#intro-root>*{pointer-events:auto;height:100vh!important;max-height:none}
+body.intro-on{overflow:hidden}
+.pick[aria-pressed="true"]{background:#173D1E!important;color:#FFFFFF!important;border-color:#173D1E!important}
