@@ -82,13 +82,16 @@ body.menu-open{overflow:hidden}
 
 
 /* hero: original emblem with the pillars orbiting it in 3D */
-.orb-hero{--coin:clamp(196px,26vw,380px);--R:calc(var(--coin)*0.76);--tilt:-18deg;margin:0;width:100%;height:calc(var(--coin) + 90px)}
-.orb-hero .flat-emblem{position:absolute;left:calc(var(--coin)/-2);top:calc(var(--coin)/-2);width:var(--coin);height:var(--coin);border-radius:50%;transform:rotateX(calc(var(--tilt) * -1));box-shadow:0 0 0 1px #C9A851,0 0 0 14px #173D1E,0 0 0 15px rgba(201,168,81,.5),0 30px 70px rgba(0,0,0,.4)}
-.orb-hero .orb-shadow{display:none}
-.orb-hero .word{color:#FFFFFF;text-shadow:0 0 6px #173D1E,0 0 14px #173D1E,0 0 2px #173D1E;font-size:clamp(12px,1.25vw,18px)}
-.orb-hero .orb-ring{border-color:rgba(201,168,81,.85)}
-@media (max-width: 520px){.orb-hero{--coin:196px;--R:142px}.orb-hero .word{font-size:12px}}
 #top{overflow-x:clip}
+#top>div>div:first-child{flex:1 1 480px!important}
+.orb-hero{--coin:clamp(210px,31vw,450px);--R:calc(var(--coin)*0.69);--tilt:-18deg;margin:0;width:100%;height:calc(var(--coin) + 110px)}
+.orb-hero .flat-emblem{position:absolute;left:calc(var(--coin)/-2);top:calc(var(--coin)/-2);width:var(--coin);height:var(--coin);border-radius:50%;transform:rotateX(calc(var(--tilt) * -1));box-shadow:0 0 0 1px #C9A851,0 0 0 14px #173D1E,0 0 0 16px rgba(201,168,81,.75)}
+.orb-hero .orb-shadow{display:none}
+.orb-hero .orb-ring{border:2.5px solid rgba(224,203,138,.95);box-shadow:0 0 18px rgba(201,168,81,.45)}
+.orb-hero .word{color:#FFFFFF;font-size:clamp(15px,1.75vw,26px);letter-spacing:.01em;text-shadow:0 0 4px #10301A,0 0 12px #10301A,0 2px 18px rgba(0,0,0,.6)}
+.orb-hero .word::after{width:36px;height:3px;background:#E0CB8A;box-shadow:0 0 8px rgba(224,203,138,.8)}
+@media (max-width: 520px){.orb-hero{--coin:210px;--R:140px;height:300px}.orb-hero .word{font-size:13px}}
+
 
 /* phone: keep the page links visible at the top */
 @media (max-width: 820px){
@@ -102,3 +105,7 @@ header>div>a>img{width:44px!important;height:44px!important}
 .menu-btn{display:none!important}
 }
 @media (max-width: 380px){.main-nav a{font-size:13px!important}.main-nav a:last-child{padding:8px 9px!important}}
+
+.orb-hero .emblem-halo{position:absolute;left:calc(var(--coin)*-0.8);top:calc(var(--coin)*-0.8);width:calc(var(--coin)*1.6);height:calc(var(--coin)*1.6);border-radius:50%;background:radial-gradient(closest-side,rgba(224,203,138,.42),rgba(201,168,81,.16) 55%,transparent 72%);transform:rotateX(calc(var(--tilt) * -1)) translateZ(-60px);animation:haloPulse 5s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.orb-hero .emblem-halo{animation:none}}
