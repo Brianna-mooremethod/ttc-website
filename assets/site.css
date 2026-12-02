@@ -81,3 +81,8 @@ body.menu-open{overflow:hidden}
 @keyframes mmIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (max-width: 820px){.main-nav{display:none!important}.menu-btn{display:flex}}
 @media (max-width: 820px){header>div{flex-wrap:nowrap!important}header>div>a{min-width:0}header>div>a>span{font-size:18px!important}header>div>a>img{width:46px!important;height:46px!important}.menu-btn{flex:0 0 48px}}
+/* hero variant of the 3D emblem (on dark green) */
+.orb-hero{--R:clamp(125px,16vw,235px);--coin:clamp(125px,16vw,240px);--tilt:-16deg;margin:0;width:100%}
+.orb-hero .word{color:#FFFFFF;text-shadow:0 0 6px #173D1E,0 0 14px #173D1E;font-size:clamp(14px,1.5vw,21px)}
+.orb-hero .orb-ring{border-color:rgba(201,168,81,.8)}
+.orb-hero .orb-shadow{background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
