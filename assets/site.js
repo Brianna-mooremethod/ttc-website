@@ -113,3 +113,19 @@ document.querySelectorAll('.tl-viewport').forEach(function(v){v.addEventListener
   show(S);
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){run();io.disconnect();}},{threshold:.35});io.observe(sec);}else run();
 })();
+
+/* About gallery: show more + lightbox */
+(function(){
+  var g=document.querySelector('[data-gallery]'); if(!g) return;
+  var more=document.querySelector('[data-gal-more]'); if(more) more.addEventListener('click',function(){g.classList.add('all')});
+  var lb=document.querySelector('[data-lightbox]'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption');
+  var items=[].slice.call(g.querySelectorAll('[data-full]')),cur=0;
+  function open(i){cur=(i+items.length)%items.length;var b=items[cur];img.src=b.dataset.full;img.alt=b.querySelector('img').alt;cap.textContent=b.querySelector('img').alt;lb.hidden=false;document.body.style.overflow='hidden';}
+  function close(){lb.hidden=true;document.body.style.overflow='';items[cur].focus();}
+  items.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
+  lb.querySelector('.lb-close').addEventListener('click',close);
+  lb.querySelector('.lb-prev').addEventListener('click',function(){open(cur-1)});
+  lb.querySelector('.lb-next').addEventListener('click',function(){open(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1);});
+})();
