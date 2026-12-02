@@ -129,3 +129,16 @@ document.querySelectorAll('.tl-viewport').forEach(function(v){v.addEventListener
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1);});
 })();
+
+/* Event card slideshows */
+document.querySelectorAll('[data-slides]').forEach(function(box){
+  var imgs=box.querySelectorAll('img'),dots=box.querySelector('.cs-dots'),i=0,t;
+  imgs.forEach(function(_,n){var d=document.createElement('i');d.addEventListener('click',function(){go(n);restart()});dots.appendChild(d)});
+  function go(n){i=(n+imgs.length)%imgs.length;imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+  function restart(){clearInterval(t);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){go(i+1)},4000)}
+  box.querySelector('.cs-prev').addEventListener('click',function(){go(i-1);restart()});
+  box.querySelector('.cs-next').addEventListener('click',function(){go(i+1);restart()});
+  var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}x0=null});
+  go(0);restart();
+});
