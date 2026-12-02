@@ -101,7 +101,7 @@ document.querySelectorAll('.tl-viewport').forEach(function(v){v.addEventListener
     yEl.textContent=y; fill.style.width=((y-S)/(E-S)*100)+'%';
     ticks.forEach(function(t){t.classList.toggle('on',+t.dataset.y<=y)});
     var m=null; data.forEach(function(d){if(d[0]<=y)m=d});
-    if(m&&cap.dataset.y!=m[0]){cap.classList.add('fade');setTimeout(function(){cap.textContent=m[1];cap.dataset.y=m[0];cap.classList.remove('fade')},300);
+    if(cap&&m&&cap.dataset.y!=m[0]){cap.classList.add('fade');setTimeout(function(){cap.textContent=m[1];cap.dataset.y=m[0];cap.classList.remove('fade')},300);
     }
     return data.some(function(d){return d[0]===y});
   }
