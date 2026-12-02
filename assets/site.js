@@ -142,3 +142,10 @@ document.querySelectorAll('[data-slides]').forEach(function(box){
   box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart()}x0=null});
   go(0);restart();
 });
+
+/* Testimony video cover */
+document.querySelectorAll('[data-tvid]').forEach(function(box){
+  var v=box.querySelector('video'),c=box.querySelector('.tvid-cover');
+  c.addEventListener('click',function(){box.classList.add('playing');v.controls=true;v.play();v.focus();});
+  v.addEventListener('ended',function(){box.classList.remove('playing');v.controls=false;v.currentTime=0;});
+});
