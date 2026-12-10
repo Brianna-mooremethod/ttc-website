@@ -149,3 +149,33 @@ document.querySelectorAll('[data-tvid]').forEach(function(box){
   c.addEventListener('click',function(){box.classList.add('playing');v.controls=true;v.play();v.focus();});
   v.addEventListener('ended',function(){box.classList.remove('playing');v.controls=false;v.currentTime=0;});
 });
+
+/* Donate panel: works on every device (no email app needed) */
+(function(){
+  var btns=document.querySelectorAll('[data-give]'); if(!btns.length) return;
+  var m=document.createElement('div'); m.className='give-modal'; m.hidden=true;
+  m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-labelledby','give-title');
+  m.innerHTML='<div class="give-card"><button type="button" class="give-close" aria-label="Close">&times;</button>'+
+    '<div class="give-eyebrow">THANK YOU FOR GIVING</div><h2 id="give-title">Online giving is almost ready.</h2>'+
+    '<p>Our secure online donation page is being set up. In the meantime, email us and we’ll reply with a safe way to give<span data-give-amt></span>.</p>'+
+    '<div class="give-email"><span>support@ttc1991.com</span><button type="button" data-copy>Copy</button></div>'+
+    '<a class="give-btn" data-mail href="#">Open my email app</a>'+
+    '<p class="give-alt">Prefer to give items? <a href="https://www.amazon.com/registries/gl/guest-view/DRNN11CCBJGR" target="_blank" rel="noopener">Shop our Amazon wish list</a>.</p></div>';
+  document.body.appendChild(m);
+  var amt=m.querySelector('[data-give-amt]'),mail=m.querySelector('[data-mail]'),copy=m.querySelector('[data-copy]'),last=null;
+  function open(e){e.preventDefault(); last=e.currentTarget;
+    var t=(last.textContent||'').trim(); var gift=/\$/.test(t)?t.replace(/^Donate\s*/,'').replace(/^Give\s*/,''):'';
+    amt.textContent=gift?' (your gift: '+gift+')':'';
+    mail.href='mailto:support@ttc1991.com?subject='+encodeURIComponent('I would like to donate to TTC'+(gift?' - '+gift:''));
+    m.hidden=false; document.body.style.overflow='hidden'; m.querySelector('.give-close').focus();}
+  function close(){m.hidden=true; document.body.style.overflow=''; if(last) last.focus();}
+  btns.forEach(function(b){b.addEventListener('click',open)});
+  m.querySelector('.give-close').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')close()});
+  copy.addEventListener('click',function(){
+    var done=function(){copy.textContent='Copied!';setTimeout(function(){copy.textContent='Copy'},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('support@ttc1991.com').then(done,function(){})}
+    else{var r=document.createRange();r.selectNodeContents(m.querySelector('.give-email span'));var s=getSelection();s.removeAllRanges();s.addRange(r);done();}
+  });
+})();
